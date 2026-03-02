@@ -11,7 +11,7 @@
 ## ✨ Key Features
 
 * **Biomechanical Normalization:** Strips away environmental noise. The pipeline utilizes Translation Invariance (hip-centering) and Scale Invariance (torso-sizing) to track pure 3D joint angles, ignoring camera position and user height.
-* **Temporal Sequence Learning:** Uses a custom LSTM (Long Short-Term Memory) neural network trained on a Kaggle dataset to evaluate motion over time, not just static frames (https://www.kaggle.com/datasets/mohamadashrafsalama/pushup)
+* **Temporal Sequence Learning:** Uses a custom LSTM (Long Short-Term Memory) neural network trained on a Kaggle dataset (on Kaggle GPU P100) to learn motion over time, not just static frames (https://www.kaggle.com/datasets/mohamadashrafsalama/pushup)
 * **LLM Form Coaching:** Translates geometric failures (e.g., *back angle = 145°*) into natural language prompts. OpenAI's `gpt-4o` generates highly specific, professional coaching advice based on the exact degree of your mistake.
 * **Professional Dashboard:** Built on Streamlit, the UI features side-by-side video rendering with a live skeleton overlay and a real-time biometric telemetry dashboard.
 
