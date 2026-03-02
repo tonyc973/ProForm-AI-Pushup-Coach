@@ -45,4 +45,33 @@ You will need Python 3.10+ and an OpenAI API Key.
    pip install -r requirements.txt
    ### run the application with streamlit command
    streamlit run app.py
-   ### or you can test it with a video input path in the test_video.py script 
+   ### or you can test it with a video input path in the test_video.py script
+
+```mermaid
+graph TD
+    %% Styling
+    classDef input fill:#1E3A8A,stroke:#fff,stroke-width:2px,color:#fff;
+    classDef process fill:#2563EB,stroke:#fff,stroke-width:2px,color:#fff;
+    classDef math fill:#059669,stroke:#fff,stroke-width:2px,color:#fff;
+    classDef ai fill:#7C3AED,stroke:#fff,stroke-width:2px,color:#fff;
+    classDef output fill:#DC2626,stroke:#fff,stroke-width:2px,color:#fff;
+
+    A[📸 User Uploads Video]:::input -->|Extract Frames| B(🦴 MediaPipe Pose Tracking):::process
+    
+    B -->|Raw 3D Coordinates| C{Biomechanical Normalization}:::math
+    
+    C -->|1. Hip Centering 0,0,0| D(📐 Geometric Processing):::math
+    C -->|2. Torso Scaling 1.0| D
+    
+    D -->|30-Frame Sequence| E[🧠 LSTM Neural Network]:::ai
+    D -->|Shoulder, Hip, Wrist| F[📏 Trigonometric Math]:::math
+    
+    E -->|Predicts| G{Pass / Fail Classification}:::process
+    F -->|Calculates| H[Back & Elbow Angles]:::process
+    
+    G --> I(🤖 OpenAI GPT-4o API):::ai
+    H --> I
+    
+    I -->|Generates Coaching Text| J[📊 Streamlit Dashboard UI]:::output
+    G -->|Confidence Score| J
+    H -->|Live Telemetry Metrics| J
