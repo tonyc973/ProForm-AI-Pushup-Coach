@@ -1,10 +1,6 @@
 # 🚀 ProForm AI: Your Kinematic Pushup Coach
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-2.13-orange)
-![MediaPipe](https://img.shields.io/badge/MediaPipe-0.10.14-green)
-![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o-black)
-![Streamlit](https://img.shields.io/badge/Streamlit-UI-red)
+![Python](demo.png)
 
 
 
